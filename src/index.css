@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@layer base {
+  :root {
+    /* Core palette - Serene & Welcoming */
+    --background: 40 30% 97%;
+    --foreground: 220 20% 20%;
+
+    --card: 40 25% 95%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 220 20% 20%;
+
+    /* Soft olive green - hope & nature */
+    --primary: 95 25% 35%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Warm cream - comfort */
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 220 20% 25%;
+
+    /* Muted olive */
+    --muted: 90 15% 88%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Soft slate blue - calm */
+    --accent: 210 25% 75%;
+    --accent-foreground: 220 20% 20%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 90 15% 85%;
+    --input: 90 15% 85%;
+    --ring: 95 25% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for the design */
+    --olive: 95 25% 35%;
+    --olive-light: 95 20% 50%;
+    --olive-muted: 95 15% 75%;
+    --cream: 40 35% 95%;
+    --cream-dark: 35 25% 88%;
+    --slate-blue: 210 25% 60%;
+    --slate-blue-light: 210 30% 80%;
+    --slate-blue-dark: 210 25% 40%;
+
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(95 25% 35% / 0.85), hsl(210 25% 40% / 0.75));
+    --gradient-subtle: linear-gradient(180deg, hsl(40 30% 97%), hsl(35 25% 92%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 20% 20% / 0.08);
+    --shadow-medium: 0 8px 30px -8px hsl(220 20% 20% / 0.12);
+    --shadow-glow: 0 0 40px hsl(95 25% 35% / 0.15);
+
+    --sidebar-background: 40 30% 97%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 95 25% 35%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 90 15% 88%;
+    --sidebar-accent-foreground: 220 20% 20%;
+    --sidebar-border: 90 15% 85%;
+    --sidebar-ring: 95 25% 35%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 95 30% 55%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 210 25% 35%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 95 30% 55%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 95 30% 55%;
+    --sidebar-primary-foreground: 220 25% 10%;
+    --sidebar-accent: 220 20% 18%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 95 30% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-delayed {
+    animation: fadeIn 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-up-delayed {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
